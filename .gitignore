@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+*.swp
+.idea/
+.vscode/
+
+# Environment / secrets
+.env
+.env.*
+
+# Obsidian workspace state (if vault is opened in this folder)
+.obsidian/workspace*

@@ -1,24 +1,66 @@
 # BeaverNest Squad Ledger
 
-Local Forgejo repository for BeaverNest Squad engineering memory that should be versioned outside day-to-day chat.
+Versioned operating ledger for the **BeaverNest AI-agent squad** — a small multi-agent team that plans work on a Kanban board, keeps durable knowledge in Obsidian, and records engineering history (findings, bugs, research, architecture, changelog) in this repository.
 
-## Purpose
+## What This Repo Is
 
-This repo records:
+BeaverNest is an operating model for an AI-agent squad with distinct roles and a **review-gated delivery pipeline**. Work is expressed as task contracts (`Output Required` + `Definition of Done`), executed by an owner lane, and passed through a review gate where a verifier (who never executes) validates artifacts before anything is considered final.
 
-- findings from agents;
-- bugs and UX confusion with evidence;
-- dead/unused code candidates;
-- research summaries;
-- architecture/design guidelines;
-- weekly changelog.
+This repo is the **versioned engineering ledger** of that process — the layer that persists outside day-to-day chat. It shows the team process: how agents find issues, how findings become durable knowledge, and how engineering work is tracked.
 
-## System Boundary
+## Three-Layer Memory
 
-- **Kanban** = active execution and review gate.
-- **Obsidian** = durable knowledge, interpretation, context, and study notes.
-- **Forgejo/Git** = versioned engineering ledger, issues, docs, and changelog.
+| Layer | Tool | Role |
+|---|---|---|
+| Execution | Kanban | Active work, lane ownership, review gate |
+| Knowledge | Obsidian | Durable knowledge, interpretation, context, study notes |
+| Ledger | Forgejo / Git (this repo) | Versioned engineering history, issues, docs, changelog |
 
-## Operating Rule
+## Squad Model
 
-If an agent finds a bug, unused/dead function, stale smoke artifact, UX confusion, or knowledge gap, it must report the finding with evidence. Toku triages it; Aruna records durable knowledge; actionable engineering items become Forgejo issues or Kanban tasks.
+A small set of agents, each with an explicit lane. The pattern is generic — any squad can map these lanes to its own roles.
+
+| Lane | Responsibility |
+|---|---|
+| Orchestrator / Review Gate | Routes work, validates deliverables, never executes alone |
+| Research | Discovery, literature and technical research |
+| Knowledge & Docs | Durable knowledge, runbooks, changelogs, handoffs |
+| Frontend | UI implementation |
+| Backend | API and service implementation |
+| Runtime / Ops | Deployment, infrastructure, operations |
+| Quality | Review and verification of deliverables |
+
+## Repository Structure
+
+| Path | Contents |
+|---|---|
+| `README.md` | This file |
+| `LICENSE` | MIT license |
+| `.gitea/ISSUE_TEMPLATE/` | Issue templates: agent finding, bug, UX confusion |
+| `docs/architecture/` | Architecture and orchestration pattern notes |
+| `docs/design/` | Design references and guidelines |
+| `docs/operations/` | Process and runbook notes |
+| `docs/research/` | Research summaries and feasibility studies |
+| `findings/` | Monthly index of reviewed findings |
+| `changelog/` | Weekly squad logs |
+
+## How Findings Flow
+
+1. An agent finds a bug, dead code, stale artifact, UX confusion, or knowledge gap.
+2. The agent files a finding with evidence using the **Agent Finding** issue template.
+3. The orchestrator triages it:
+   - **Record only** → durable knowledge captured in Obsidian and indexed in `findings/`.
+   - **Actionable** → becomes a Kanban task (execution) or an engineering issue.
+4. Completed fixes are recorded in the weekly changelog.
+
+## Issue Templates
+
+- **Agent Finding** — bugs, dead code, stale artifacts, UX confusion, or knowledge gaps found by agents.
+- **Bug Report** — reproducible bug with expected/actual behavior and evidence.
+- **UX Confusion** — UI/flow behavior that makes users misunderstand the system.
+
+Templates live in `.gitea/ISSUE_TEMPLATE/` (Forgejo/Gitea format). To use them on GitHub, rename the directory to `.github/ISSUE_TEMPLATE/`.
+
+## License
+
+MIT — Aldiansyah / BeaverNest, 2026. See [LICENSE](LICENSE).
