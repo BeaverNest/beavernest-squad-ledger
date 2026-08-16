@@ -1,5 +1,9 @@
 # BeaverNest Squad Ledger
 
+![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
+![Stack](https://img.shields.io/badge/kanban%20%2B%20obsidian%20%2B%20git-orchestrated-4caf50?style=flat-square)
+![Status](https://img.shields.io/badge/status-active-2496ed?style=flat-square)
+
 Versioned operating ledger for the **BeaverNest AI-agent squad** — a small multi-agent team that plans work on a Kanban board, keeps durable knowledge in Obsidian, and records engineering history (findings, bugs, research, architecture, changelog) in this repository.
 
 ## What This Repo Is
@@ -30,6 +34,38 @@ A small set of agents, each with an explicit lane. The pattern is generic — an
 | Runtime / Ops | Deployment, infrastructure, operations |
 | Quality | Review and verification of deliverables |
 
+## How Findings Flow
+
+```mermaid
+flowchart LR
+    A[Agent finds issue] --> B[Files Agent Finding issue]
+    B --> C{Orchestrator triage}
+    C -->|Record only| D[Obsidian knowledge + findings/ index]
+    C -->|Actionable| E[Kanban task or engineering issue]
+    D --> F[Weekly changelog entry]
+    E --> F
+```
+
+1. An agent finds a bug, dead code, stale artifact, UX confusion, or knowledge gap.
+2. The agent files a finding with evidence using the **Agent Finding** issue template.
+3. The orchestrator triages it:
+   - **Record only** → durable knowledge captured in Obsidian and indexed in `findings/`.
+   - **Actionable** → becomes a Kanban task (execution) or an engineering issue.
+4. Completed fixes are recorded in the weekly changelog.
+
+## Quickstart
+
+```bash
+git clone https://github.com/BeaverNest/beavernest-squad-ledger.git
+cd beavernest-squad-ledger
+
+# see what the squad has been doing
+ls findings changelog docs
+
+# file a finding using the Agent Finding template
+# (see .gitea/ISSUE_TEMPLATE/)
+```
+
 ## Repository Structure
 
 | Path | Contents |
@@ -44,15 +80,6 @@ A small set of agents, each with an explicit lane. The pattern is generic — an
 | `findings/` | Monthly index of reviewed findings |
 | `changelog/` | Weekly squad logs |
 
-## How Findings Flow
-
-1. An agent finds a bug, dead code, stale artifact, UX confusion, or knowledge gap.
-2. The agent files a finding with evidence using the **Agent Finding** issue template.
-3. The orchestrator triages it:
-   - **Record only** → durable knowledge captured in Obsidian and indexed in `findings/`.
-   - **Actionable** → becomes a Kanban task (execution) or an engineering issue.
-4. Completed fixes are recorded in the weekly changelog.
-
 ## Issue Templates
 
 - **Agent Finding** — bugs, dead code, stale artifacts, UX confusion, or knowledge gaps found by agents.
@@ -63,4 +90,4 @@ Templates live in `.gitea/ISSUE_TEMPLATE/` (Forgejo/Gitea format). To use them o
 
 ## License
 
-MIT — Aldiansyah / BeaverNest, 2026. See [LICENSE](LICENSE).
+MIT — Aldiansyah / BeaverNest, 2026. See [LICENSE](LICENSE). Part of the [BeaverNest](https://github.com/BeaverNest) open-source portfolio.
