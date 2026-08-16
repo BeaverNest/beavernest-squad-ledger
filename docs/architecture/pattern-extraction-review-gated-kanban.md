@@ -1,6 +1,6 @@
 # Pattern Extraction: Review-Gated Kanban Orchestration on Hermes
 
-Status: Draft untuk diskusi (Bima, 2026-08-15)
+Status: Draft untuk diskusi (Squad member, 2026-08-15)
 Audience: owner, orchestrator/review gate, researcher, knowledge/docs
 
 ## 1. Pertanyaan
@@ -9,7 +9,7 @@ Apakah BeaverNest bisa menjadi harness sendiri — platform orkestrasi multi-age
 yang generik dan bisa dipakai di luar deployment ini — atau tetap deployment
 spesifik?
 
-## 2. Jawaban Singkat (Bima)
+## 2. Jawaban Singkat (Squad member)
 
 Bisa, dan pattern-nya layak. Tapi yang reusable adalah POLA-nya, bukan kode-nya.
 BeaverNest hari ini adalah deployment dengan beberapa pattern yang sudah matang;

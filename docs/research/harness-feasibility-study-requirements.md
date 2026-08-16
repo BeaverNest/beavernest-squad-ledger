@@ -1,6 +1,6 @@
 # Research Study Requirements: BeaverNest as Standalone Harness
 
-Status: Requirement untuk workflow riset (Bima, 2026-08-15)
+Status: Requirement untuk workflow riset (Squad member, 2026-08-15)
 Tujuan: Dokumen ini adalah kontrak task riset — orchestrator yang membuat
 workflow risetnya di kanban, researcher yang mengeksekusi riset, reviewer yang
 me-review output.
@@ -53,7 +53,7 @@ TIDAK dikerjakan (guard):
 - Tidak ada kode yang berubah di repo manapun (kecuali dokumen riset itu
   sendiri).
 
-## 5. Lampiran — Pola BeaverNest untuk Dipetakan (dari Bima)
+## 5. Lampiran — Pola BeaverNest untuk Dipetakan (Squad member)
 
 | # | Pola | Lokasi bukti |
 |---|------|--------------|

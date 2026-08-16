@@ -6,4 +6,4 @@ Start here:
 
 - Workspace Context Layer
 - Continuous Improvement Loop
-- Aruna Findings Pipeline
+- Findings Pipeline
